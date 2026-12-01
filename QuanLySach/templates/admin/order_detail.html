@@ -1,0 +1,30 @@
+{% extends "admin/base_admin.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card p-3 shadow-sm">
+            <h4>Đơn #{{ order.id }} - Khách: {{ order.customer_name }}</h4>
+        </div>
+        <table class="table bg-white shadow-sm mt-3">
+            <thead class="table-light"><tr><th>Sách</th><th>SL</th></tr></thead>
+            <tbody>
+                {% for i in order.items %}
+                <tr><td>{{ i.book.title }}</td><td>{{ i.quantity }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-4">
+        <form method="POST" class="bg-white p-3 shadow-sm">
+            {{ form.hidden_tag() }}
+            <label>Cập nhật trạng thái</label>
+            <select name="status" class="form-select mb-3">
+                <option value="Đang giao">Đang giao</option>
+                <option value="Hoàn tất">Hoàn tất</option>
+                <option value="Đã huỷ">Đã huỷ</option>
+            </select>
+            <button type="submit" class="btn btn-primary w-100">Lưu thay đổi</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

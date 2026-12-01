@@ -1,0 +1,16 @@
+{% extends "admin/base_admin.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <table class="table bg-white shadow-sm"><thead class="table-light"><tr><th>Tên danh mục</th><th>Số sách</th></tr></thead>
+        <tbody>{% for c, count in categories %}<tr><td>{{ c.name }}</td><td>{{ count }}</td></tr>{% endfor %}</tbody></table>
+    </div>
+    <div class="col-md-4">
+        <form method="POST" class="bg-white p-3 shadow-sm">
+            {{ form.hidden_tag() }}
+            <div class="mb-3">{{ form.name.label }} {{ form.name(class="form-control") }}</div>
+            {{ form.submit(class="btn btn-primary w-100") }}
+        </form>
+    </div>
+</div>
+{% endblock %}

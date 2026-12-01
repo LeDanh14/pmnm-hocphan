@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Giỏ hàng</h2>
+{% if items %}
+<table class="table bg-white p-3 shadow-sm align-middle">
+    <thead class="table-light"><tr><th>Sách</th><th>Giá</th><th>SL</th><th>Thao tác</th></tr></thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.book.title }}</td><td>{{ "{:,.0f}".format(item.book.price) }}</td>
+            <td>
+                <form action="{{ url_for('update_cart') }}" method="POST" class="d-flex gap-2">
+                    {{ form.hidden_tag() }}<input type="hidden" name="book_id" value="{{ item.book.id }}">
+                    <button name="action" value="decrease" class="btn btn-sm btn-outline-secondary">-</button>
+                    <input type="text" class="form-control text-center" value="{{ item.qty }}" style="width: 50px" readonly>
+                    <button name="action" value="increase" class="btn btn-sm btn-outline-secondary">+</button>
+                    <button name="action" value="remove" class="btn btn-sm btn-danger ms-2">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<div class="d-flex justify-content-between"><h4 class="text-danger">Tổng: {{ "{:,.0f}".format(total) }} đ</h4><a href="{{ url_for('checkout') }}" class="btn btn-success">Đặt hàng →</a></div>
+{% else %}<p>Giỏ hàng trống.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "admin/base_admin.html" %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-3"><div class="card p-3 shadow-sm text-center">Đầu sách <h2>{{ t_books }}</h2></div></div>
+    <div class="col-md-3"><div class="card p-3 shadow-sm text-center">Đơn chờ duyệt <h2 class="text-danger">{{ t_pending }}</h2></div></div>
+</div>
+{% endblock %}

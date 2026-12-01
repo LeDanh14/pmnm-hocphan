@@ -1,0 +1,16 @@
+{% extends "admin/base_admin.html" %}
+{% block content %}
+<h2>{{ 'Sửa' if book else 'Thêm' }} sách</h2>
+<form method="POST" enctype="multipart/form-data" class="bg-white p-4 shadow-sm mt-3">
+    {{ form.hidden_tag() }}
+    <div class="row">
+        <div class="col-md-6 mb-3">{{ form.title.label }} {{ form.title(class="form-control") }}</div>
+        <div class="col-md-6 mb-3">{{ form.author.label }} {{ form.author(class="form-control") }}</div>
+        <div class="col-md-4 mb-3">{{ form.category_id.label }} {{ form.category_id(class="form-select") }}</div>
+        <div class="col-md-4 mb-3">{{ form.price.label }} {{ form.price(class="form-control") }}</div>
+        <div class="col-md-4 mb-3">{{ form.stock.label }} {{ form.stock(class="form-control") }}</div>
+        <div class="col-12 mb-3">{{ form.image_file.label }} {{ form.image_file(class="form-control") }}</div>
+    </div>
+    {{ form.submit(class="btn btn-primary px-4") }}
+</form>
+{% endblock %}

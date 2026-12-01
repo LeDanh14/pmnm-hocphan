@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mt-4 bg-white p-4 shadow-sm">
+    <div class="col-md-8">
+        <h2>{{ book.title }}</h2><p>Tác giả: {{ book.author }}</p>
+        <h3 class="text-danger">{{ "{:,.0f}".format(book.price) }} đ</h3><p>Còn {{ book.stock }} cuốn</p>
+        <form action="{{ url_for('add_to_cart') }}" method="POST" class="d-flex gap-2">
+            {{ form.hidden_tag() }}
+            <input type="hidden" name="book_id" value="{{ book.id }}">
+            <input type="number" name="qty" class="form-control w-25" value="1" min="1" max="{{ book.stock }}">
+            <button type="submit" class="btn btn-primary" {% if book.stock==0 %}disabled{% endif %}>Thêm vào giỏ</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

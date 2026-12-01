@@ -103,3 +103,6 @@ def list_students():
     
     # Truyền danh sách vào file template students.html
     return render_template("students.html", students=students)
+
+if __name__ == '__main__':
+    app.run(debug=True, port=5000)
