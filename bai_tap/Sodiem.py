@@ -42,7 +42,7 @@ def calculate_grade(scores):
         return "-", "-"
     
     avg = sum(scores.values()) / len(scores)
-    avg_rounded = round(avg, 2)
+    avg_rounded = round(avg, 2) # lam tron
     
     if avg_rounded >= 8.0:
         rank = "Giỏi"

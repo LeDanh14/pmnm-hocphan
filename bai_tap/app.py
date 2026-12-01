@@ -12,12 +12,14 @@ def hello():
 @app.route("/chia-nhom")
 def chia_nhom():
     so_bai = 12
-    so_nhom = 0 
-    return f"Mỗi nhóm làm {so_bai / so_nhom} bài"
+    so_nhom = 2
+    if so_nhom <= 0: 
+        return f"so nhom phai lon hon 0"
+    return f"Mỗi nhóm làm {so_bai / so_nhom:g} bài"
 
 @app.route("/user/<username>")
 def user_profile(username):
-    rs=f"Xin chào bạn{username}"
+    rs=f"Xin chào bạn {username}"
     return rs
 
 @app.route("/square/<float:x>")
